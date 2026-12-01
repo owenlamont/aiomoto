@@ -446,20 +446,21 @@ class _MotoAsyncContext(AbstractAsyncContextManager, AbstractContextManager):
                 else self._remove_data
             )
         self._depth -= 1
-        if self._depth == 0:
-            if self._server_mode:
-                _SERVER_STATE.stop()
-                if self._auto_endpoint is not AutoEndpointMode.DISABLED:
-                    _SERVER_PATCHER.stop()
-                self._server_host = None
-                self._server_port = None
-                self._server_endpoint = None
-                self._server_registry_path = None
-            else:
-                if self._core is None:
-                    raise InProcessModeError("aiomoto in-process mode not initialized.")
-                self._core.stop()
-                _INPROCESS_STATE.exit()
+        if self._depth != 0:
+            return
+        if self._server_mode:
+            _SERVER_STATE.stop()
+            if self._auto_endpoint is not AutoEndpointMode.DISABLED:
+                _SERVER_PATCHER.stop()
+            self._server_host = None
+            self._server_port = None
+            self._server_endpoint = None
+            self._server_registry_path = None
+            return
+        if self._core is None:
+            raise InProcessModeError("aiomoto in-process mode not initialized.")
+        self._core.stop()
+        _INPROCESS_STATE.exit()
 
     # Sync context protocol ----------------------------------------------------
     def __enter__(self) -> _MotoAsyncContext:
