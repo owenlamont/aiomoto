@@ -64,7 +64,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "v0.0.107"
+rev = "v0.0.112"
 hooks = [
   { id = "ty" },
   {
@@ -76,7 +76,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/rvben/rumdl-pre-commit"
-rev = "v0.3.5"
+rev = "v0.3.7"
 hooks = [
   { id = "rumdl" }
 ]
@@ -144,7 +144,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/woodruffw/zizmor-pre-commit"
-rev = "v1.32.0"
+rev = "v1.33.1"
 hooks = [
   {
     id = "zizmor",
